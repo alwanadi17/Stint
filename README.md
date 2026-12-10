@@ -26,6 +26,7 @@ Using another agent (Gemini, GPT, GLM, …)? Each role file in `.agents/roles/` 
 ```
 AGENTS.md                 the whole manual — start here
 PLAN.md                   task list + handoff channel
+PLAN-archive.md           old DONE task details (created by the Planner when needed)
 .agents/
   PROJECT.md              project facts and red lines
   roles/                  planner.md, coder.md, tester.md

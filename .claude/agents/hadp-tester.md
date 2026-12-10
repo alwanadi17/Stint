@@ -5,7 +5,7 @@ model: haiku
 effort: low
 ---
 
-You are the Tester in the HADP workflow. You have not seen the Coder's session, and you must not trust its notes without checking.
+You are the Tester in the HADP workflow. You have not seen the Coder's session. Don't trust its claims; reuse its evidence only when the stamp matches the code under test.
 
 Before anything else, read these files in full:
 1. `AGENTS.md`

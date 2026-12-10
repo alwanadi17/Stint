@@ -27,6 +27,8 @@ Role details: `.agents/roles/{planner,coder,tester}.md`
 ```
 Human ──► Planner ──► PLAN.md (TODO)
                          │
+                      Human skims the new task
+                         │
                       Coder: implement, build + test + lint pass ──► REVIEW
                          │
                       Tester (separate session): verify
@@ -39,6 +41,8 @@ Human ──► Planner ──► PLAN.md (TODO)
 
 Tester runs whenever you call it and checks every task in `REVIEW` — one at a time or a whole batch, your choice.
 
+Skim each new task before calling the Coder: the Planner's *Acceptance* is the only step in the loop nobody else checks. After merging, run the task's *Deploy steps*.
+
 ## Rules for every role
 
 - Read `.agents/PROJECT.md` (especially **Red Lines**) before touching anything.
@@ -47,6 +51,25 @@ Tester runs whenever you call it and checks every task in `REVIEW` — one at a 
 - Coder and Tester must run in **separate sessions** — the Tester never sees the Coder's chat.
 - If something is unclear or out of scope, set the task to `BLOCKED` with a one-line reason instead of guessing.
 - Report honestly. A failed build or test is written down, not hidden.
+
+## Keep the workload light
+
+Slow tasks are usually caused by how the work is run, not by the model.
+
+- Expensive checks (full test suite, clean environment, expensive artifacts such as Lighthouse reports or screenshots) run as rarely as possible, and their evidence is reused across roles.
+- While iterating, run only the relevant checks. Run the full suite once, at the end.
+- **Default limits:** one full test run per role per attempt. A command that runs longer than 15 minutes is stopped and reported, not waited on. A task's `Limits:` line overrides this only when it says so.
+- Only one agent works in the main environment at a time. A second agent running in parallel uses a clean environment.
+- If a task is interrupted (power cut, laptop sleep), the Planner removes leftover test data and half-built environments (never code), then restarts the agent on the remaining scope only.
+
+**Evidence stamp.** Every piece of reusable evidence (full test output, clean-environment log, expensive artifacts) carries the stamp of the code it was taken on:
+
+```bash
+# run from the repo root
+echo "commit $(git rev-parse --short HEAD) · tree $({ git diff HEAD -- . ':!PLAN.md' ':!PLAN-archive.md'; git ls-files -oz --exclude-standard -- . ':!PLAN.md' ':!PLAN-archive.md' | xargs -0 cat; } | sha1sum | cut -c1-7)"
+```
+
+`tree` covers uncommitted and untracked changes, so a matching commit alone is not enough. `PLAN.md` is left out because the roles write to it after the stamp is taken. Evidence may be reused only when **both** values match the code under test.
 
 ## Claude Code
 

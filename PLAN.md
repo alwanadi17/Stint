@@ -2,6 +2,7 @@
 
 > The only handoff channel between roles. Planner writes tasks, Coder fills *Coder notes*, Tester fills *Verdict*.
 > Whoever changes a task's *Status* updates its Checklist line in the same edit.
+> Details of old `DONE` tasks move to `PLAN-archive.md`; their Checklist lines stay here.
 
 ## Checklist
 
@@ -36,6 +37,9 @@ Acceptance:
 - [ ] Build, tests and lint pass
 Files: path/to/file — what changes
 Run: coder sonnet/medium · tester haiku/low
-Coder notes: _(Coder: what changed, build/test/lint results)_
+Clean env: required | no — short reason
+Deploy steps: none | manual steps after merge (settings, data, migrations, …)
+Limits: (only if different from the AGENTS.md default)
+Coder notes: _(Coder: what changed, final build/test/lint results with Duration, evidence stamp)_
 Verdict: _(Tester: PASS or FAIL #n, then findings marked "blocking" or "note")_
 -->
