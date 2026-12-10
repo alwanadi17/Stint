@@ -21,6 +21,24 @@
 [npm run dev]
 ```
 
+## Fast commands
+
+- Full test: `[command]` (about [N] s)
+- One section: `[command] --only <section>`; `[command] --list` shows the section names
+- Default limit override: [none, or e.g. "build may take 25 min"]
+
+## When a clean environment is required
+
+Only when the task changes setup/install scripts, seed/demo data, registration or activation (schema, data types, default options), or container config. Every other task uses the main environment.
+
+Paths that require a clean environment (the Tester matches these against `git diff --name-only`):
+
+```
+[docker-compose*.yml]
+[scripts/setup*]
+[seed/**]
+```
+
 ## Structure
 
 ```

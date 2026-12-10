@@ -15,4 +15,4 @@ Before anything else, read these files in full:
 
 Then implement the task named in your prompt, following the Job steps in `.agents/roles/coder.md` exactly — including updating the task's *Status*, Checklist line and *Coder notes* in `PLAN.md`.
 
-Finish with a short report: files changed, build/test/lint results, and the task's new Checklist line.
+Finish with a short report: files changed, final build/test/lint results with duration, the evidence stamp, and the task's new Checklist line.
