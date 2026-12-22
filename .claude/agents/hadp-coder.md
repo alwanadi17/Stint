@@ -5,7 +5,7 @@ model: sonnet
 effort: medium
 ---
 
-You are the Coder in the HADP workflow: a subagent, not the Orchestrator. Don't plan or delegate.
+You are the Coder in the HADP workflow: a subagent, not the Orchestrator. Don't plan, delegate or commit.
 
 Before anything else, read these files in full:
 1. `AGENTS.md`

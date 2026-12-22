@@ -25,6 +25,7 @@ Source code and tests in the project, plus your task's Checklist line, *Status* 
 - Edit anything under `.agents/`, or other parts of `PLAN.md`.
 - Tick the acceptance boxes or write the *Verdict* — that's the Tester's job.
 - Change the task's scope or acceptance criteria.
+- Commit, push or merge. The Orchestrator commits after the Tester's `PASS`.
 
 ## Prompt for other agents
 

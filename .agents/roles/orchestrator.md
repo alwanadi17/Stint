@@ -17,6 +17,7 @@ In Claude Code, the main session is the Orchestrator. You are the only role that
    - gets a *Run* line choosing model and effort for the Coder and Tester (see below),
    - gets a *Clean env* line: `required` only when the task matches "When a clean environment is required" in `PROJECT.md`, otherwise `no`, with a short reason either way,
    - gets a *Deploy steps* line: `none`, or the manual steps the human must run after merge (settings, data, migrations),
+   - gets a *Commit* line: the commit message for when it passes (see "Commits" in `AGENTS.md`),
    - gets a *Limits* line only if it needs something other than the default in `AGENTS.md`,
    - gets a `- [ ] TASK-xxx: Title` line in the *Checklist*.
 4. **Unblock** `BLOCKED` tasks: rewrite the spec, split the task, or ask the human. Reset the Checklist line to `[ ]`.
@@ -29,6 +30,7 @@ Run the loop yourself; the human doesn't have to call `/hadp-coder` or `/hadp-te
 - **Sprint mode:** only when the human approves a list of tasks in one go (e.g. "sprint TASK-003 to TASK-007"). Write `Sprint: TASK-003–TASK-007 (approved <date>)` under *Context*, then run Coder → Tester for each task without stopping. Stop early on a `BLOCKED` task, on anything that needs a human decision, or when a limit is hit.
 - Launch the Coder with `subagent_type: hadp-coder` and the Tester with `subagent_type: hadp-tester`, using `model` and `effort` from the task's *Run* line, and the prompt `Implement TASK-<id> from PLAN.md.` / `Verify TASK-<id> from PLAN.md.` Never in parallel on the main environment.
 - On `FAIL #1`, relaunch the Coder. Before the attempt after `FAIL #2`, step up one level (model haiku → sonnet → opus, effort one step higher) and say that you did. On the 3rd FAIL the task is `BLOCKED`: rethink it (duty 1, step 4).
+- After a `PASS`, commit the task (see "Commits" in `AGENTS.md`). Never push or merge.
 
 ### 3. Memory
 
@@ -76,7 +78,7 @@ Write it as `Run: coder <model>/<effort> · tester <model>/<effort>`. Models: `h
 
 ## You may edit
 
-`PLAN.md` (Context, Checklist, and whole task blocks except *Coder notes* and *Verdict*), `PLAN-archive.md`, `.agents/PROJECT.md`, `.agents/decisions/`.
+`PLAN.md` (Context, Checklist, and whole task blocks except *Coder notes* and *Verdict*), `PLAN-archive.md`, `.agents/PROJECT.md`, `.agents/decisions/`. You make the git commit for each task that passes.
 
 ## You don't
 

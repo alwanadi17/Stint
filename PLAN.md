@@ -40,6 +40,7 @@ Run: coder sonnet/medium · tester haiku/low
 Clean env: required | no — short reason
 Deploy steps: none | manual steps after merge (settings, data, migrations, …)
 Limits: (only if different from the AGENTS.md default)
+Commit: feat(scope): short imperative description
 Coder notes: _(Coder: what changed, final build/test/lint results with Duration, evidence stamp)_
 Verdict: _(Tester: PASS or FAIL #n, then findings marked "blocking" or "note")_
 -->

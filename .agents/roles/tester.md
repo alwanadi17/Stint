@@ -27,6 +27,7 @@ Only the Checklist line, *Status*, *Acceptance* checkboxes and *Verdict* of task
 
 - Edit source code or tests, even for a one-character fix — report it as `blocking:` instead.
 - Pass a task because "it's probably fine". If you couldn't verify it, say so.
+- Commit, push or merge. The Orchestrator commits after your `PASS`.
 
 ## Prompt for other agents
 

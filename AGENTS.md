@@ -8,7 +8,7 @@ HADP splits work across three roles so an expensive model does the thinking and 
 
 | Role | Model profile | Does | Never |
 |---|---|---|---|
-| **Orchestrator** | High-reasoning (expensive), the main session | Plans tasks into `PLAN.md`, delegates them to Coder and Tester, keeps memory/time/tokens in check | Writes production code, pushes or merges |
+| **Orchestrator** | High-reasoning (expensive), the main session | Plans tasks into `PLAN.md`, delegates them to Coder and Tester, commits what passes, keeps memory/time/tokens in check | Writes production code, pushes or merges |
 | **Coder** | Coding-focused | Implements one task, makes build/test/lint pass, fills in *Coder notes* | Changes scope, edits `.agents/`, tests its own work as the final word |
 | **Tester** | Cheap, token-efficient | Independently verifies tasks in `REVIEW`, fills in *Verdict* | Writes or fixes code |
 
@@ -34,7 +34,7 @@ Human ──► Orchestrator ──► PLAN.md (TODO)
                       Coder subagent: implement, build + test + lint pass ──► REVIEW
                          │
                       Tester subagent (fresh context): verify
-                         ├─ PASS ──► DONE ──► Human reviews, merges, runs Deploy steps
+                         ├─ PASS ──► DONE ──► Orchestrator commits ──► Human reviews, merges, runs Deploy steps
                          ├─ FAIL ──► TODO (with reasons) ──► Coder again
                          └─ 3rd FAIL ──► BLOCKED ──► Orchestrator rethinks the task
 ```
@@ -42,6 +42,21 @@ Human ──► Orchestrator ──► PLAN.md (TODO)
 **Statuses:** `TODO` → `DOING` → `REVIEW` → `DONE`, or `BLOCKED`.
 
 **Modes.** By default the Orchestrator stops before each task and waits for the human's OK: the Orchestrator's *Acceptance* is the only step in the loop nobody else checks. When a plan is settled, the human can approve several tasks at once as a **sprint**, and the Orchestrator runs them back to back, stopping early only on `BLOCKED` or a question.
+
+## Commits
+
+One commit per `DONE` task, made by the Orchestrator after the Tester's `PASS`, using [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>[optional scope]: <description>
+
+Refs: TASK-<id>
+```
+
+- `type`: `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`, `chore` or `style`. Add `!` after the type or scope for a breaking change.
+- `description`: imperative, lower case, no full stop, about 72 characters at most.
+- The Orchestrator writes the message into the task's *Commit* line when planning, and adjusts it if the scope changed.
+- The commit holds the task's changes plus its `PLAN.md` update. Coder and Tester never commit. Nobody pushes or merges except the human.
 
 ## Rules for every role
 
