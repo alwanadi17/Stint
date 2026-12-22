@@ -2,22 +2,21 @@
 
 A small template for building software with several AI models, each doing what it's cheapest at:
 
-- **Planner** — an expensive, high-reasoning model thinks and writes tasks.
-- **Coder** — a coding-focused model implements them.
-- **Tester** — a cheap model verifies each task in a separate session.
+- **Orchestrator** — the main session, on an expensive high-reasoning model. It plans tasks, delegates them, and keeps memory, time and tokens in check.
+- **Coder** — a subagent on a coding-focused model that implements one task.
+- **Tester** — a subagent on a cheap model that verifies each task with a fresh context.
 
 They never share a chat. Everything passes through one file: `PLAN.md`. Its Checklist at the top shows where every task stands.
 
 ## Quick start
 
 1. Copy `AGENTS.md`, `PLAN.md`, `.agents/` and `.claude/` into your project root.
-2. Fill in `.agents/PROJECT.md` (stack, commands, red lines) — or run `/hadp-init` in Claude Code.
-3. Ask the Planner for something: `/hadp-planner add login with email`.
-4. Implement a task: `/hadp-coder TASK-001`.
-5. Verify: `/hadp-tester`.
-6. Review `DONE` tasks and merge.
+2. Run `/hadp-init` in Claude Code (or fill in `.agents/PROJECT.md` by hand).
+3. Just ask: "add login with email". The main session is already the Orchestrator: it plans the tasks and shows you the first one.
+4. Say OK, and it runs the Coder and then the Tester. For a settled plan, say "sprint TASK-003 to TASK-007" to run several tasks without stopping.
+5. Review `DONE` tasks, merge, and run any *Deploy steps*.
 
-The Planner picks each task's model and effort (`Run: coder sonnet/medium · tester haiku/low`), and the Coder/Tester skills run with exactly that.
+The Orchestrator picks each task's model and effort (`Run: coder sonnet/medium · tester haiku/low`) and launches the subagents with exactly that.
 
 Using another agent (Gemini, GPT, GLM, …)? Each role file in `.agents/roles/` ends with a prompt you can paste in.
 
@@ -26,21 +25,23 @@ Using another agent (Gemini, GPT, GLM, …)? Each role file in `.agents/roles/` 
 ```
 AGENTS.md                 the whole manual — start here
 PLAN.md                   task list + handoff channel
-PLAN-archive.md           old DONE task details (created by the Planner when needed)
+PLAN-archive.md           old DONE task details (created by the Orchestrator when needed)
 .agents/
   PROJECT.md              project facts and red lines
-  roles/                  planner.md, coder.md, tester.md
+  roles/                  orchestrator.md, coder.md, tester.md
   decisions/_template.md  ADR template, for hard-to-reverse decisions only
-.claude/skills/           /hadp-init, /hadp-planner, /hadp-coder, /hadp-tester
+.claude/skills/           /hadp-init, /hadp-orchestrator, /hadp-coder, /hadp-tester
 .claude/agents/           Coder and Tester subagents
+.claude/hooks/            SessionStart hook that shows the Checklist
+.claude/settings.json     registers the hook
 ```
 
 ## How a task moves
 
 ```
-TODO → DOING → REVIEW → DONE
-                 │
-                 └─ FAIL → TODO (3rd fail → BLOCKED → back to Planner)
+TODO → (human OK) → DOING → REVIEW → DONE
+                               │
+                               └─ FAIL → TODO (3rd fail → BLOCKED → back to Orchestrator)
 ```
 
 ## History

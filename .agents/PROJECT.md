@@ -57,6 +57,6 @@ Breaking one of these is an automatic FAIL.
 - Never mark a task `REVIEW` if build, tests or lint fail.
 - Never add a dependency without a one-line reason in *Coder notes* (or an ADR if it's significant).
 - Never delete or overwrite data without a rollback path.
-- Never break an existing public URL or API without a Planner decision.
+- Never break an existing public URL or API without an Orchestrator decision.
 - Coder and Tester never edit files under `.agents/`.
 - [Project-specific red line]

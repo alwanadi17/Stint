@@ -17,7 +17,7 @@ For each task in `REVIEW` (or just the ones you were given):
 7. Write the *Verdict*:
    - `PASS` — everything holds. Add any minor observations as `note:` lines. Set status `DONE`, Checklist `[x]`.
    - `FAIL #n` (n = how many times this task has failed) — list each problem as `blocking:` with where and why. Set status `TODO`, Checklist `[ ] ... (FAIL #n)`.
-   - On the 3rd FAIL, set status `BLOCKED` (Checklist `[!] ... (BLOCKED)`) instead so the Planner rethinks the task.
+   - On the 3rd FAIL, set status `BLOCKED` (Checklist `[!] ... (BLOCKED)`) instead so the Orchestrator rethinks the task.
 
 ## You may edit
 

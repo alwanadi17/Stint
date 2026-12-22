@@ -1,6 +1,6 @@
 # Plan — [PROJECT NAME]
 
-> The only handoff channel between roles. Planner writes tasks, Coder fills *Coder notes*, Tester fills *Verdict*.
+> The only handoff channel between roles. Orchestrator writes tasks, Coder fills *Coder notes*, Tester fills *Verdict*.
 > Whoever changes a task's *Status* updates its Checklist line in the same edit.
 > Details of old `DONE` tasks move to `PLAN-archive.md`; their Checklist lines stay here.
 
@@ -20,11 +20,11 @@ Example:
 
 ## Context
 
-_Planner: a few lines on the current goal and anything the Coder/Tester should know about the codebase._
+_Orchestrator: a few lines on the current goal and anything the Coder/Tester should know about the codebase._
 
 ## Tasks
 
-_No tasks yet. Run the Planner to add the first one._
+_No tasks yet. Ask the Orchestrator (the main session) for the first one._
 
 <!--
 Task format (copy for each new task):

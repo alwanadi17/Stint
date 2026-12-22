@@ -1,6 +1,6 @@
 ---
 name: hadp-tester
-description: Run the HADP Tester on every PLAN.md task in REVIEW, one isolated subagent per task, using the model and effort the Planner chose.
+description: Run the HADP Tester on every PLAN.md task in REVIEW, one isolated subagent per task, using the model and effort the Orchestrator chose.
 argument-hint: [TASK-IDs, or empty for all in REVIEW]
 disable-model-invocation: true
 ---

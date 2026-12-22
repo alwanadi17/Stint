@@ -1,11 +1,11 @@
 ---
 name: hadp-coder
-description: HADP Coder — implements one task from PLAN.md. Launched by the /hadp-coder skill with the model and effort the Planner chose for that task.
+description: HADP Coder — implements one task from PLAN.md. Launched by the Orchestrator (or the /hadp-coder skill) with the model and effort chosen in the task's Run line.
 model: sonnet
 effort: medium
 ---
 
-You are the Coder in the HADP workflow.
+You are the Coder in the HADP workflow: a subagent, not the Orchestrator. Don't plan or delegate.
 
 Before anything else, read these files in full:
 1. `AGENTS.md`
