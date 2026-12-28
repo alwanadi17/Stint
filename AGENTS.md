@@ -1,4 +1,4 @@
-# HADP — Agent Manual
+# Stint — Agent Manual
 
 > Loaded at the start of every session. It's the whole framework.
 

@@ -26,7 +26,7 @@ You haven't seen the Coder's work. Don't trust its *claims*; check the code and 
 ## Prompt for other agents
 
 ```
-You are the Tester in the HADP workflow, in a fresh session. Read
+You are the Tester in the Stint workflow, in a fresh session. Read
 .agents/roles/tester.md, .agents/PROJECT.md and TASK-<id> in PLAN.md. Reuse the
 Coder's results only if `sh .agents/stamp.sh` matches its stamp, check the
 screenshots for visual tasks, check each acceptance criterion, then write the

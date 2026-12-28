@@ -27,7 +27,7 @@ If the job is ambiguous or needs files outside its scope, stop and say why (Larg
 ## Prompt for other agents
 
 ```
-You are the Coder in the HADP workflow. Read .agents/roles/coder.md,
+You are the Coder in the Stint workflow. Read .agents/roles/coder.md,
 .agents/PROJECT.md and TASK-<id> in PLAN.md. Implement that task only, finish
 with one full build/test/lint run, fill in "Coder notes" with the result and the
 output of `sh .agents/stamp.sh`, then set the status to REVIEW.

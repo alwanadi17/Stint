@@ -1,4 +1,4 @@
-# HADP — Hierarchical Agentic Development Pipeline
+# Stint
 
 A small template for building software with several AI models, each doing what it's cheapest at:
 
@@ -42,7 +42,7 @@ PLAN-archive.md           old DONE task details (created when needed)
 
 ## History
 
-v1 had six roles, eleven workflow triggers, handoff packets, per-role report archives and a compliance script. It was too heavy to use, so v2 cut it down to this. The full v1 is still available at the git tag `v1-full`.
+Stint used to be called HADP (Hierarchical Agentic Development Pipeline). v1 had six roles, eleven workflow triggers, handoff packets, per-role report archives and a compliance script. It was too heavy to use, so v2 cut it down to this. The full v1 is still available at the git tag `v1-full`.
 
 ## License
 

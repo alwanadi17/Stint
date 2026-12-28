@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/hadp-status.sh\"",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/stint-status.sh\"",
             "timeout": 10
           }
         ]
