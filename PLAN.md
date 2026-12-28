@@ -1,12 +1,11 @@
 # Plan — [PROJECT NAME]
 
-> The only handoff channel between roles. Orchestrator writes tasks, Coder fills *Coder notes*, Tester fills *Verdict*.
-> Whoever changes a task's *Status* updates its Checklist line in the same edit.
-> Details of old `DONE` tasks move to `PLAN-archive.md`; their Checklist lines stay here.
+> Large work only. The Orchestrator writes tasks, the Coder fills *Coder notes*, the Tester fills *Verdict*.
+> Whoever changes a task's *Status* updates its Checklist line in the same edit. Old `DONE` details move to `PLAN-archive.md`.
 
 ## Checklist
 
-> `[ ]` TODO · `[~]` DOING / REVIEW · `[x]` DONE · `[!]` BLOCKED — anything besides TODO/DONE goes in brackets, e.g. `(REVIEW)`, `(FAIL #1)`.
+> `[ ]` TODO · `[~]` DOING / REVIEW · `[x]` DONE · `[!]` BLOCKED, with anything else in brackets, e.g. `(REVIEW)`, `(FAIL #1)`.
 
 _No tasks yet._
 
@@ -20,27 +19,23 @@ Example:
 
 ## Context
 
-_Orchestrator: a few lines on the current goal and anything the Coder/Tester should know about the codebase._
+_Orchestrator: the current goal in a few lines, and the sprint if one is running._
 
 ## Tasks
 
-_No tasks yet. Ask the Orchestrator (the main session) for the first one._
+_No tasks yet._
 
 <!--
 Task format (copy for each new task):
 
 ### TASK-001: Short title
 Status: TODO | DOING | REVIEW | DONE | BLOCKED
-Spec: What to build and why, in 1–3 sentences.
+Spec: What to build and why, in 1–3 sentences. Visual: link the approved prototype.
 Acceptance:
 - [ ] Specific, testable criterion
-- [ ] Build, tests and lint pass
 Files: path/to/file — what changes
-Run: coder sonnet/medium · tester haiku/low
-Clean env: required | no — short reason
-Deploy steps: none | manual steps after merge (settings, data, migrations, …)
-Limits: (only if different from the AGENTS.md default)
-Commit: feat(scope): short imperative description
-Coder notes: _(Coder: what changed, final build/test/lint results with Duration, evidence stamp)_
-Verdict: _(Tester: PASS or FAIL #n, then findings marked "blocking" or "note")_
+Run: coder sonnet/medium · tester haiku/medium
+Deploy steps: (only if the human must do something after merging)
+Coder notes: _(Coder: files changed, full run result with duration, screenshots, stamp)_
+Verdict: _(Tester: PASS or FAIL #n, then "blocking:" / "note:" findings)_
 -->

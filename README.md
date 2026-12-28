@@ -2,46 +2,42 @@
 
 A small template for building software with several AI models, each doing what it's cheapest at:
 
-- **Orchestrator** — the main session, on an expensive high-reasoning model. It plans tasks, delegates them, commits what passes, and keeps memory, time and tokens in check.
-- **Coder** — a subagent on a coding-focused model that implements one task.
-- **Tester** — a subagent on a cheap model that verifies each task with a fresh context.
+- **Orchestrator** — the main session, on a strong model. It talks with you, does small changes itself, and plans and delegates the big ones.
+- **Coder** — a subagent on a coding model, for repetitive bulk work and planned tasks.
+- **Tester** — a subagent on a cheap model that checks planned tasks, screenshots included, with a fresh context.
 
-They never share a chat. Everything passes through one file: `PLAN.md`. Its Checklist at the top shows where every task stands.
+Work is sized before it starts, so a logo swap doesn't cost two subagents:
+
+| Scale | Example | Handled by |
+|---|---|---|
+| Talk | "What do you think of this layout?" | Answer only, no code until you say "gas" |
+| Small | Change a colour, swap a file | Orchestrator, directly |
+| Bulk | Rename a prop in 40 files | Coder, diff checked by the Orchestrator |
+| Large | A new page or feature | `PLAN.md` → Coder → Tester, task by task or as a sprint |
 
 ## Quick start
 
 1. Copy `AGENTS.md`, `PLAN.md`, `.agents/` and `.claude/` into your project root.
-2. Run `/hadp-init` in Claude Code (or fill in `.agents/PROJECT.md` by hand).
-3. Just ask: "add login with email". The main session is already the Orchestrator: it plans the tasks and shows you the first one.
-4. Say OK, and it runs the Coder and then the Tester, and commits when the task passes. For a settled plan, say "sprint TASK-003 to TASK-007" to run several tasks without stopping.
-5. Review the commits, merge, and run any *Deploy steps*.
-
-The Orchestrator picks each task's model and effort (`Run: coder sonnet/medium · tester haiku/low`) and launches the subagents with exactly that. Commits follow Conventional Commits (`feat(auth): add login form`).
+2. Open Claude Code there and start talking. On the first run it sets up `.agents/PROJECT.md` with you.
+3. For big work, plan it together until it's settled, then say "gas" for one task, or approve a sprint to run several in a row.
+4. Commit when you're happy; the Orchestrator suggests a Conventional Commits message.
 
 Using another agent (Gemini, GPT, GLM, …)? Each role file in `.agents/roles/` ends with a prompt you can paste in.
 
 ## What's included
 
 ```
-AGENTS.md                 the whole manual — start here
-PLAN.md                   task list + handoff channel
-PLAN-archive.md           old DONE task details (created by the Orchestrator when needed)
+AGENTS.md                 the whole manual: roles, scales, the Large loop
+PLAN.md                   Large tasks + their handoff between roles
+PLAN-archive.md           old DONE task details (created when needed)
 .agents/
-  PROJECT.md              project facts and red lines
+  PROJECT.md              project facts, commands, red lines
   roles/                  orchestrator.md, coder.md, tester.md
+  stamp.sh                evidence stamp, so results are reused instead of re-run
   decisions/_template.md  ADR template, for hard-to-reverse decisions only
-.claude/skills/           /hadp-init, /hadp-orchestrator, /hadp-coder, /hadp-tester
 .claude/agents/           Coder and Tester subagents
-.claude/hooks/            SessionStart hook that shows the Checklist
+.claude/hooks/            SessionStart hook: role reminder, first-run notice, Checklist
 .claude/settings.json     registers the hook
-```
-
-## How a task moves
-
-```
-TODO → (human OK) → DOING → REVIEW → DONE → commit
-                               │
-                               └─ FAIL → TODO (3rd fail → BLOCKED → back to Orchestrator)
 ```
 
 ## History

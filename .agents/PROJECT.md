@@ -1,6 +1,6 @@
 # Project — [PROJECT NAME]
 
-> Every role reads this before every task. Keep it short and current.
+> Every role reads this before every job. Keep it short and current.
 
 ## What this is
 
@@ -15,23 +15,19 @@
 ## Commands
 
 ```bash
-[npm run build]   # must pass before a task goes to REVIEW
-[npm run test]
+[npm run build]                    # must pass before anything counts as done
+[npm run test]                     # full run (about [N] s)
+[npm run test -- <section>]        # one section, while iterating
 [npm run lint]
 [npm run dev]
+[screenshot command]               # e.g. one page at 1280 and 390 px wide, for visual checks
 ```
 
-## Fast commands
+Command limit: [15 minutes, or e.g. "build may take 25 min"]
 
-- Full test: `[command]` (about [N] s)
-- One section: `[command] --only <section>`; `[command] --list` shows the section names
-- Default limit override: [none, or e.g. "build may take 25 min"]
+## Clean environment
 
-## When a clean environment is required
-
-Only when the task changes setup/install scripts, seed/demo data, registration or activation (schema, data types, default options), or container config. Every other task uses the main environment.
-
-Paths that require a clean environment (the Tester matches these against `git diff --name-only`):
+Only for changes to setup/install scripts, seed/demo data, registration or activation (schema, data types, default options), or container config. Paths that need one:
 
 ```
 [docker-compose*.yml]
@@ -54,9 +50,9 @@ src/        # [what lives here]
 Breaking one of these is an automatic FAIL.
 
 - Never commit secrets, API keys or credentials.
-- Never mark a task `REVIEW` if build, tests or lint fail.
-- Never add a dependency without a one-line reason in *Coder notes* (or an ADR if it's significant).
+- Never call something done if build, tests or lint fail.
+- Never add a dependency without saying why (or an ADR if it's significant).
 - Never delete or overwrite data without a rollback path.
-- Never break an existing public URL or API without an Orchestrator decision.
+- Never break an existing public URL or API without asking the human.
 - Coder and Tester never edit files under `.agents/`.
 - [Project-specific red line]
